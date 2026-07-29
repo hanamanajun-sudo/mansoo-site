@@ -1,0 +1,323 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import Icons from '../components/Icons.astro';
+import { CATEGORIES, topCategory } from '../lib/categories';
+
+const allPosts = await getCollection('posts');
+
+const posts = allPosts
+  .filter(p => p.data.description && p.data.description.length > 5 && !p.data.noindex)
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+
+const PER_PAGE = 20;
+const totalPages = Math.ceil(posts.length / PER_PAGE);
+const pagePosts = posts.slice(0, PER_PAGE);
+
+const usedTopCategories = new Set(allPosts.map(p => topCategory(p.data.category)).filter(Boolean));
+const activeCategories = CATEGORIES.filter(c => usedTopCategories.has(c.label));
+---
+<BaseLayout
+  title="행복 정보 연구소"
+  description="일상에 도움이 되는 지식·시사·건강·이야기를 알기 쉽게 정리해 전해드리는 정보 아카이브"
+  canonical="/"
+>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="hero-label">행복 정보 연구소 · Since 2020</p>
+        <h1 class="hero-title">알아두면 쓸모 있는<br /><mark class="highlight">생활 정보</mark>를 모았습니다</h1>
+        <p class="hero-desc">시사·경제부터 건강, 음악, 마음이 따뜻해지는 이야기까지 — 누구나 이해하기 쉽게 풀어드립니다.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">{posts.length}</span>
+          <span class="stat-label">등록된 글</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">{activeCategories.length}</span>
+          <span class="stat-label">주제 분류</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {activeCategories.length > 0 && (
+    <section class="categories-strip">
+      <div class="container">
+        <div class="cats-scroll">
+          {activeCategories.map(cat => (
+            <a href={`/category/${cat.slug}/`} class="cat-chip" style={`--cat-color: var(--${cat.color})`}>
+              {cat.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="posts-section">
+    <div class="container">
+      <h2 class="section-title">
+        <Icons name="journal" size={21} />
+        최신 글
+      </h2>
+      <div class="posts-grid">
+        {pagePosts.map((post, i) => (
+          <PostCard
+            title={post.data.title}
+            slug={post.data.slug}
+            date={post.data.date}
+            category={post.data.category}
+            description={post.data.description}
+            thumbnail={post.data.thumbnail}
+            numericId={post.data.numericId}
+            index={i}
+          />
+        ))}
+      </div>
+
+      {totalPages > 1 && (
+        <nav class="pagination" aria-label="페이지네이션">
+          <span />
+          <div class="page-numbers">
+            <span class="page-num active">1</span>
+            {Array.from({ length: Math.min(totalPages - 1, 5) }, (_, i) => (
+              <a href={`/page/${i + 2}/`} class="page-num">{i + 2}</a>
+            ))}
+            {totalPages > 7 && <span class="page-dots">…</span>}
+            {totalPages > 6 && (
+              <a href={`/page/${totalPages}/`} class="page-num">{totalPages}</a>
+            )}
+          </div>
+          <a href="/page/2/" class="page-btn page-next">
+            다음
+            <Icons name="chevron-right" size={16} />
+          </a>
+        </nav>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+.hero {
+  position: relative;
+  background: var(--color-paper);
+  color: var(--color-text);
+  padding-block: 3.75rem 3rem;
+  border-bottom: 3px double var(--color-text);
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .hero-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.hero-label {
+  font-size: 0.95rem;
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.6rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5.2vw, 2.9rem);
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--color-text);
+  margin-bottom: 0.9rem;
+}
+
+.hero-title .highlight {
+  color: var(--color-primary-dark);
+  background: transparent;
+  background-image: linear-gradient(120deg, var(--color-secondary) 0%, var(--color-secondary) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 0.22em;
+  background-position: 0 88%;
+}
+
+.hero-desc {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  max-width: 34rem;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 6.75rem;
+  height: 6.75rem;
+  border-radius: 50%;
+  background: var(--color-bg);
+  border: 2px solid var(--color-primary);
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: var(--color-primary-dark);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-top: 0.35rem;
+}
+
+.categories-strip {
+  border-bottom: 1px solid var(--color-border);
+  padding-block: 0.9rem;
+  background: var(--color-bg);
+}
+
+.cats-scroll {
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 0.25rem;
+}
+
+.cats-scroll::-webkit-scrollbar { display: none; }
+
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem 1.05rem;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-text);
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.cat-chip:hover {
+  background: var(--cat-color, var(--color-primary));
+  border-color: var(--cat-color, var(--color-primary));
+  color: #fff;
+}
+
+.posts-section {
+  padding-block: 2.75rem;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 1.6rem;
+}
+
+.section-title :global(.icon) {
+  color: var(--color-primary);
+}
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 600px) {
+  .posts-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .posts-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 3rem;
+  gap: 0.5rem;
+}
+
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-sm);
+  transition: background 0.15s, color 0.15s;
+}
+
+.page-btn:hover {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+.page-numbers {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.page-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  transition: background 0.15s, color 0.15s;
+}
+
+.page-num:hover {
+  background: var(--color-tag-bg);
+  color: var(--color-text);
+}
+
+.page-num.active {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.page-dots {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  padding-inline: 0.2rem;
+}
+</style>

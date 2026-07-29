@@ -1,0 +1,297 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap');
+
+:root {
+  /* ── Brand: "행복 정보 연구소" — 크림 종이 위 신문/저널 느낌의 정보지 ── */
+  --color-bg: #F5EFE2;
+  --color-bg-card: #FFFFFF;
+  --color-paper: #FFFDF7;
+
+  --color-primary: #A23E2A;      /* 테라코타 — 메인 포인트 (따뜻하지만 차분함) */
+  --color-primary-dark: #7E2E1E;
+  --color-secondary: #C99A3D;    /* 인장(seal) 골드 — 서브 포인트 */
+  --color-accent: #2C4A3E;       /* 짙은 포레스트 그린 — 신뢰감 */
+
+  --color-text: #241F1A;
+  --color-text-muted: #6B6055;
+  --color-border: #DCCFB4;
+  --color-tag-bg: #EFE3C8;
+  --color-tag-text: #7E5A21;
+
+  /* 7개 대분류 + 미분류 인장 컬러 */
+  --cat-issues: #3E4C63;     /* 생각하는 시사 */
+  --cat-knowledge: #2E5C8A;  /* 득이 되는 지식&상식 */
+  --cat-health: #2C6E49;     /* 건강 이야기 */
+  --cat-music: #8B3F5E;      /* 음악 이야기 */
+  --cat-story: #B5562E;      /* 감동*신기한 이야기 */
+  --cat-news: #6B4226;       /* 이슈&사고&뉴스 */
+  --cat-lotto: #9C7A2E;      /* 로또 이야기 */
+  --cat-etc: #8A8070;        /* 미분류 */
+
+  --font-display: 'Noto Serif KR', 'Pretendard Variable', serif;
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --radius-sm: 0.3rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.65rem;
+
+  --shadow-sm: 0 2px 8px rgba(36,31,26,0.08);
+  --shadow-md: 0 10px 28px rgba(36,31,26,0.12);
+
+  --container-max: 1180px;
+  --content-max: 760px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* 50·60대 독자를 고려해 기본 크기를 표준(16px)보다 키움 */
+  font-size: 18px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  background-image: radial-gradient(rgba(162,62,42,0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--color-text);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  font: inherit;
+}
+
+/* ── Container ─────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.1rem;
+}
+
+@media (min-width: 768px) {
+  .container { padding-inline: 1.75rem; }
+}
+
+/* ── 인장(seal) 이중선 구분자 — 사이트 전역 시그니처 모티프 ── */
+.rule-double {
+  border: none;
+  border-top: 3px solid var(--color-text);
+  border-bottom: 1px solid var(--color-text);
+  height: 5px;
+  margin: 0;
+}
+
+/* ── Post content typography ────────────── */
+.post-content {
+  font-size: 1.08rem;
+  line-height: 1.9;
+  color: var(--color-text);
+}
+
+.post-content p {
+  margin-bottom: 1.4rem;
+}
+
+.post-content h2 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin: 2.4rem 0 1.1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 3px double var(--color-border);
+  scroll-margin-top: 5rem;
+}
+
+.post-content h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin: 1.75rem 0 0.8rem;
+  scroll-margin-top: 5rem;
+}
+
+.post-content h4 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  margin: 1.3rem 0 0.55rem;
+  scroll-margin-top: 5rem;
+}
+
+.post-content figure {
+  margin: 1.6rem auto;
+  text-align: center;
+}
+
+.post-content figure img {
+  border-radius: var(--radius-sm);
+  margin-inline: auto;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+}
+
+/* Tistory imageblock alignment classes */
+.post-content figure.imageblock.alignCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.post-content figure.imageblock.floatLeft {
+  float: left;
+  margin: 0.25rem 1.25rem 1rem 0;
+  max-width: 50%;
+}
+
+.post-content figure.imageblock.floatRight {
+  float: right;
+  margin: 0.25rem 0 1rem 1.25rem;
+  max-width: 50%;
+}
+
+.post-content .contents_style::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+.post-content figcaption {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  margin-top: 0.45rem;
+}
+
+.post-content a {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-decoration-color: var(--color-secondary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.post-content a:hover {
+  color: var(--color-accent);
+}
+
+.post-content ul, .post-content ol {
+  padding-left: 1.6rem;
+  margin-bottom: 1.4rem;
+}
+
+.post-content li {
+  margin-bottom: 0.45rem;
+}
+
+.post-content blockquote {
+  font-size: 1.05rem;
+  border-left: 4px solid var(--color-primary);
+  background: var(--color-paper);
+  padding: 1rem 1.4rem;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin: 1.5rem 0;
+  color: var(--color-text-muted);
+}
+
+.post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.6rem;
+  font-size: 0.95rem;
+  overflow-x: auto;
+  display: block;
+  border-radius: var(--radius-sm);
+}
+
+.post-content th, .post-content td {
+  padding: 0.65rem 0.95rem;
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.post-content th {
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.post-content tr:nth-child(even) td {
+  background: rgba(162,62,42,0.03);
+}
+
+/* ── Tags ──────────────────────────────── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  background: var(--color-tag-bg);
+  color: var(--color-tag-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(126,90,33,0.2);
+}
+
+/* ── Category badge (per-category seal colors) ── */
+.category-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  background: var(--cat-color, var(--color-accent));
+}
+
+/* ── YouTube embed ──────────────────────── */
+.video-wrap {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  margin: 1.6rem 0;
+  max-width: var(--content-max);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.video-wrap iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Utility ────────────────────────────── */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}

@@ -1,0 +1,198 @@
+---
+import Icons from './Icons.astro';
+import { topCategory, categoryDef, categoryHref } from '../lib/categories';
+
+export interface Props {
+  title: string;
+  slug: string;
+  date: string;
+  category?: string;
+  description?: string;
+  thumbnail?: string;
+  numericId: number;
+  index?: number;
+}
+
+const { title, slug, date, category, description, thumbnail, index = 0 } = Astro.props;
+const formattedDate = date ? new Date(date).toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+const cat = categoryDef(topCategory(category));
+const catalogNo = String(index + 1).padStart(3, '0');
+---
+<article class="post-card">
+  <a href={`/entry/${slug}/`} class="card-link" tabindex="-1" aria-hidden="true">
+    <div class="card-thumbnail">
+      {thumbnail
+        ? <img src={thumbnail} alt={title} loading="lazy" width="400" height="225" />
+        : <div class="thumbnail-placeholder" style={`--cat-color: var(--${cat.color})`}><Icons name="seal" size={30} /></div>
+      }
+      <span class="catalog-no">No. {catalogNo}</span>
+    </div>
+  </a>
+
+  <div class="card-body">
+    {topCategory(category) && (
+      <a href={`${categoryHref(category)}/`} class="category-badge" style={`--cat-color: var(--${cat.color})`}>
+        {cat.label}
+      </a>
+    )}
+
+    <h2 class="card-title">
+      <a href={`/entry/${slug}/`}>{title}</a>
+    </h2>
+
+    {description && <p class="card-desc">{description}</p>}
+
+    <div class="card-meta">
+      <span class="meta-date">
+        <Icons name="calendar" size={14} />
+        {formattedDate}
+      </span>
+      <a href={`/entry/${slug}/`} class="read-more">
+        더 보기 <Icons name="arrow-right" size={14} />
+      </a>
+    </div>
+  </div>
+</article>
+
+<style>
+.post-card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.post-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+}
+
+.card-link {
+  display: block;
+}
+
+.card-thumbnail {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.card-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+
+.post-card:hover .card-thumbnail img {
+  transform: scale(1.04);
+}
+
+.thumbnail-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cat-color, var(--color-accent));
+  color: rgba(255,255,255,0.85);
+}
+
+.catalog-no {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  background: rgba(36,31,26,0.75);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+}
+
+.card-body {
+  padding: 1.15rem 1.2rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+.category-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  background: var(--cat-color, var(--color-accent));
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.card-title a {
+  color: var(--color-text);
+  transition: color 0.15s;
+}
+
+.card-title a:hover {
+  color: var(--color-primary);
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.55;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--color-border);
+}
+
+.meta-date {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.read-more {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  transition: gap 0.15s;
+}
+
+.read-more:hover {
+  gap: 0.45rem;
+}
+</style>

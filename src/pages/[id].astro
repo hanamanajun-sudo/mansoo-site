@@ -1,0 +1,27 @@
+---
+// Numeric ID redirect: /407 → /entry/[slug]/  (옛 티스토리 numeric permalink 대비)
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map(post => ({
+    params: { id: String(post.data.numericId) },
+    props: { slug: post.data.slug, title: post.data.title },
+  }));
+}
+
+const { slug, title } = Astro.props;
+const targetUrl = `/entry/${encodeURIComponent(slug)}/`;
+---
+<!doctype html>
+<html lang="ko" data-pagefind-ignore>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="refresh" content={`0; url=${targetUrl}`} />
+  <link rel="canonical" href={`https://mansoo.infoepic.com/entry/${slug}/`} />
+  <title>{title} | 행복 정보 연구소</title>
+</head>
+<body>
+  <p>이동 중... <a href={targetUrl}>{title}</a></p>
+</body>
+</html>

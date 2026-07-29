@@ -1,0 +1,127 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icons from '../../components/Icons.astro';
+import { ALL_CATEGORIES, categoryDef, topCategory } from '../../lib/categories';
+
+const allPosts = await getCollection('posts');
+
+const countByLabel = new Map<string, number>();
+for (const post of allPosts) {
+  if (post.data.noindex) continue;
+  const top = topCategory(post.data.category);
+  const label = top || '미분류';
+  countByLabel.set(label, (countByLabel.get(label) ?? 0) + 1);
+}
+
+const categories = ALL_CATEGORIES
+  .map(c => ({ ...c, count: countByLabel.get(c.label) ?? 0 }))
+  .filter(c => c.count > 0);
+---
+<BaseLayout
+  title="카테고리"
+  description="행복 정보 연구소의 모든 주제 분류 — 시사·지식·건강·음악·이야기까지"
+  canonical="/category/"
+>
+  <section class="cat-page">
+    <div class="container">
+      <h1 class="page-title">
+        <Icons name="folder" size={23} />
+        전체 카테고리
+      </h1>
+      <div class="cat-grid">
+        {categories.map(cat => (
+          <a href={`/category/${cat.slug}/`} class="cat-card" style={`--cat-color: var(--${cat.color})`}>
+            <div class="cat-icon"><Icons name="seal" size={24} /></div>
+            <div class="cat-info">
+              <span class="cat-name">{cat.label}</span>
+              <span class="cat-count">{cat.count}개 글</span>
+            </div>
+            <Icons name="arrow-right" size={17} class="cat-arrow" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+.cat-page { padding-block: 2.5rem 4rem; }
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.95rem;
+  font-weight: 900;
+  color: var(--color-text);
+  margin-bottom: 2.1rem;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 600px) {
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 900px) {
+  .cat-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.cat-card {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.25rem 1.4rem;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.cat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--cat-color, var(--color-primary));
+}
+
+.cat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--cat-color, var(--color-accent));
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.cat-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.cat-name {
+  font-weight: 700;
+  color: var(--color-text);
+  font-size: 1.05rem;
+}
+
+.cat-count {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.cat-arrow {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+</style>

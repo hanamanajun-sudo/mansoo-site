@@ -1,0 +1,144 @@
+---
+export interface Props {
+  title: string;
+  url: string;
+}
+const { title, url } = Astro.props;
+const encodedUrl = encodeURIComponent(url);
+const encodedTitle = encodeURIComponent(title);
+---
+<div class="share-bar">
+  <span class="share-label">공유하기</span>
+
+  <button class="share-btn share-copy" id="copyBtn" aria-label="링크 복사" data-url={url}>
+    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+    </svg>
+    <span>링크 복사</span>
+  </button>
+
+  <a class="share-btn share-band"
+     href={`https://band.us/plugin/share?body=${encodedTitle}&route=${encodedUrl}`}
+     target="_blank" rel="noopener" aria-label="밴드에 공유">
+    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+    <span>밴드</span>
+  </a>
+
+  <button class="share-btn share-native" id="nativeShareBtn" aria-label="공유하기"
+          data-title={title} data-url={url} hidden>
+    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+      <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>
+    </svg>
+    <span>공유하기</span>
+  </button>
+</div>
+
+<div id="copyToast" class="copy-toast" aria-live="polite" hidden>링크가 복사됐습니다!</div>
+
+<style>
+.share-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  max-width: var(--content-max);
+}
+
+.share-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  margin-right: 0.25rem;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-card);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.share-btn:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.share-band { color: #3AC300; }
+.share-band:hover { background: #3AC300; border-color: #3AC300; color: #fff; }
+
+.share-native:hover { background: var(--color-secondary); border-color: var(--color-secondary); color: #fff; }
+
+.copy-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-text);
+  color: #fff;
+  padding: 0.65rem 1.3rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  z-index: 9999;
+  box-shadow: var(--shadow-md);
+  animation: fadeInUp 0.2s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+</style>
+
+<script>
+const copyBtn = document.getElementById('copyBtn');
+const toast = document.getElementById('copyToast');
+const nativeBtn = document.getElementById('nativeShareBtn');
+
+if (navigator.share) {
+  nativeBtn?.removeAttribute('hidden');
+}
+
+copyBtn?.addEventListener('click', async () => {
+  const url = copyBtn.dataset.url ?? window.location.href;
+  try {
+    await navigator.clipboard.writeText(url);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = url;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  }
+  if (toast) {
+    toast.removeAttribute('hidden');
+    setTimeout(() => toast.setAttribute('hidden', ''), 2500);
+  }
+});
+
+nativeBtn?.addEventListener('click', async () => {
+  try {
+    await navigator.share({
+      title: nativeBtn.dataset.title,
+      url: nativeBtn.dataset.url ?? window.location.href,
+    });
+  } catch (e) {
+    // 사용자가 취소한 경우 — 별도 처리 불필요
+  }
+});
+</script>

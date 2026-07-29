@@ -1,0 +1,170 @@
+---
+import Icons from './Icons.astro';
+import { CATEGORIES } from '../lib/categories';
+
+const { pathname } = Astro.url;
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="행복 정보 연구소 홈">
+      <span class="logo-mark">
+        <Icons name="seal" size={22} />
+      </span>
+      <span class="logo-text">행복 정보<strong>연구소</strong></span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="주 메뉴">
+      <a href="/" class:list={['nav-link', { active: pathname === '/' }]}>홈</a>
+      {CATEGORIES.map(cat => (
+        <a href={`/category/${cat.slug}/`} class="nav-link">{cat.label}</a>
+      ))}
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false">
+      <Icons name="menu" size={24} />
+    </button>
+  </div>
+
+  <nav class="nav-mobile" id="mobileNav" aria-label="모바일 메뉴" hidden>
+    <div class="container">
+      <a href="/" class="nav-mobile-link"><Icons name="home" size={18} /> 홈</a>
+      <a href="/category/" class="nav-mobile-link"><Icons name="folder" size={18} /> 전체 카테고리</a>
+      {CATEGORIES.map(cat => (
+        <a href={`/category/${cat.slug}/`} class="nav-mobile-link">{cat.label}</a>
+      ))}
+    </div>
+  </nav>
+</header>
+
+<style>
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-paper);
+  color: var(--color-text);
+  border-bottom: 3px double var(--color-text);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4.5rem;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.logo-text strong {
+  color: var(--color-primary);
+  font-weight: 900;
+}
+
+.nav-desktop {
+  display: none;
+  align-items: center;
+  gap: 0.15rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-desktop::-webkit-scrollbar { display: none; }
+
+@media (min-width: 900px) {
+  .nav-desktop { display: flex; }
+  .menu-toggle { display: none; }
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.menu-toggle {
+  background: none;
+  border: 2px solid var(--color-text);
+  color: var(--color-text);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  justify-content: center;
+}
+
+.menu-toggle:hover {
+  background: var(--color-text);
+  color: var(--color-paper);
+}
+
+.nav-mobile {
+  background: var(--color-paper);
+  border-top: 1px solid var(--color-border);
+  padding-block: 0.5rem;
+}
+
+.nav-mobile-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 0.5rem;
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: 1rem;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.nav-mobile-link:last-child { border-bottom: none; }
+</style>
+
+<script>
+const toggle = document.getElementById('menuToggle');
+const nav = document.getElementById('mobileNav');
+toggle?.addEventListener('click', () => {
+  const isHidden = nav?.hasAttribute('hidden');
+  if (isHidden) {
+    nav?.removeAttribute('hidden');
+    toggle.setAttribute('aria-expanded', 'true');
+  } else {
+    nav?.setAttribute('hidden', '');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+});
+</script>

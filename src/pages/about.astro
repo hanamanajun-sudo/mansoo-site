@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icons from '../components/Icons.astro';
+---
+<BaseLayout
+  title="소개"
+  description="행복 정보 연구소 소개 — 일상에 도움이 되는 지식과 이야기를 전합니다"
+  canonical="/about/"
+>
+  <section class="about-page">
+    <div class="container">
+      <div class="about-mark"><Icons name="seal" size={40} /></div>
+      <h1 class="page-title">행복 정보 연구소 소개</h1>
+      <div class="about-content">
+        <p>행복 정보 연구소는 시사·경제, 건강, 생활 지식, 음악, 그리고 마음이 따뜻해지는 이야기까지 — 일상에 실제로 도움이 되는 정보를 알기 쉽게 정리해 전해드리는 정보 아카이브입니다.</p>
+        <p>어렵게 느껴질 수 있는 용어나 시사 이슈도 누구나 이해할 수 있도록 쉽고 간결하게 풀어쓰는 것을 원칙으로 합니다.</p>
+        <p>글에 오류나 개선할 점이 있다면 언제든 알려주세요.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+.about-page {
+  padding-block: 3rem 5rem;
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+.about-mark {
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+.page-title {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 900;
+  margin-bottom: 1.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 3px double var(--color-border);
+}
+.about-content {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+</style>
