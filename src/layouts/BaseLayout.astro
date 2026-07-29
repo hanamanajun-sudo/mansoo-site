@@ -41,6 +41,11 @@ const fullTitle = title === '행복 정보 연구소' ? title : `${title} | 행�
   <link rel="canonical" href={canonicalUrl} />
   {noindex && <meta name="robots" content="noindex, follow" />}
 
+  <!-- 검색엔진 소유확인 (기존 티스토리 페이지에 있던 코드 그대로 이전 -- 컷오버 후 인증 유지용) -->
+  <meta name="google-site-verification" content="i_uC8RSsjsJRq3k8cJf85Fsa20seZolMNMdtRRpzVew" />
+  <meta name="google-site-verification" content="8vweZoYIYHsV8uXwGWWPFFNKo9tMD957TTHbB3N3USQ" />
+  <meta name="naver-site-verification" content="127b14919c8afe883d8b495cd5a21a2fe2241ff6" />
+
   <!-- Open Graph -->
   <meta property="og:type" content={type} />
   <meta property="og:title" content={fullTitle} />
