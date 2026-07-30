@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="문의하기"
+  description="행복 정보 연구소 문의 안내"
+  canonical="/contact/"
+>
+  <section class="contact-page">
+    <div class="container">
+      <h1 class="page-title">문의하기</h1>
+      <div class="contact-content">
+        <p>글 내용에 대한 오류 제보, 수정 요청, 저작권 관련 문의, 광고/제휴 문의 등은 아래 방법으로 접수해 주시기 바랍니다.</p>
+        <p>가능한 한 빠르게 확인 후 답변 또는 반영해 드리겠습니다.</p>
+        <p class="contact-note">※ 문의 채널은 준비 중입니다. 이메일 등 연락처가 확정되는 대로 이 페이지에 안내해 드리겠습니다.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+.contact-page {
+  padding-block: 3rem 5rem;
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+.page-title {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 900;
+  margin-bottom: 1.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 3px double var(--color-border);
+}
+.contact-content {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.contact-note {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+</style>
