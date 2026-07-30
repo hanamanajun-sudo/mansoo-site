@@ -10,9 +10,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="container">
       <h1 class="page-title">문의하기</h1>
       <div class="contact-content">
-        <p>글 내용에 대한 오류 제보, 수정 요청, 저작권 관련 문의, 광고/제휴 문의 등은 아래 방법으로 접수해 주시기 바랍니다.</p>
+        <p>글 내용에 대한 오류 제보, 수정 요청, 저작권 관련 문의, 광고/제휴 문의 등은 아래 채널로 접수해 주시기 바랍니다.</p>
         <p>가능한 한 빠르게 확인 후 답변 또는 반영해 드리겠습니다.</p>
-        <p class="contact-note">※ 문의 채널은 준비 중입니다. 이메일 등 연락처가 확정되는 대로 이 페이지에 안내해 드리겠습니다.</p>
+
+        <div class="contact-channel">
+          <span class="channel-icon" aria-hidden="true">💬</span>
+          <div class="channel-info">
+            <span class="channel-label">카카오톡 문의</span>
+            <span class="channel-value">카카오톡 검색 · <strong>@infoepic</strong></span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -40,8 +47,43 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   flex-direction: column;
   gap: 1.1rem;
 }
-.contact-note {
+.contact-channel {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.channel-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.channel-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.channel-label {
+  font-size: 0.85rem;
+  font-weight: 700;
   color: var(--color-text-muted);
-  font-size: 0.95rem;
+}
+
+.channel-value {
+  font-size: 1.1rem;
+  color: var(--color-text);
+}
+
+.channel-value strong {
+  color: var(--color-primary-dark);
+  font-family: var(--font-display);
 }
 </style>
