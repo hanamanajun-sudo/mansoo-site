@@ -28,6 +28,8 @@ const {
 const siteUrl = 'https://mansoo.infoepic.com';
 const canonicalUrl = canonical ? `${siteUrl}${canonical}` : `${siteUrl}${Astro.url.pathname}`;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
+// .env는 저장소에 없으므로 자동 빌드용 기본값을 둔다
+const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || 'G-ZJTLZB3P6F';
 const fullTitle = title === '행복 정보 연구소' ? title : `${title} | 행복 정보 연구소`;
 ---
 <!doctype html>
@@ -74,6 +76,19 @@ const fullTitle = title === '행복 정보 연구소' ? title : `${title} | 행�
 
   <!-- RSS -->
   <link rel="alternate" type="application/rss+xml" title="행복 정보 연구소 RSS" href="/rss.xml" />
+
+  <!-- Google Analytics -->
+  {gaMeasurementId && (
+    <>
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}></script>
+      <script is:inline define:vars={{ gaId: gaMeasurementId }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', gaId);
+      </script>
+    </>
+  )}
 
   <slot name="head" />
 
