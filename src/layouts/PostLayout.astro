@@ -3,6 +3,7 @@ import BaseLayout from './BaseLayout.astro';
 import TOC from '../components/TOC.astro';
 import Icons from '../components/Icons.astro';
 import ShareButtons from '../components/ShareButtons.astro';
+import GameBanner from '../components/GameBanner.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
 import { topCategory, categoryDef, categoryHref } from '../lib/categories';
 
@@ -122,6 +123,8 @@ const jsonLd = JSON.stringify([
       </div>
 
       <ShareButtons title={title} url={postUrl} />
+
+      <GameBanner />
 
       <RelatedPosts currentSlug={slug} category={category} />
     </div>
