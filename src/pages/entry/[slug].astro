@@ -23,6 +23,7 @@ const { Content } = await render(post);
   slug={post.data.slug}
   numericId={post.data.numericId}
   noindex={post.data.noindex}
+  body={post.body}
 >
   <Content />
 </PostLayout>

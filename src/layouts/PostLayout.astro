@@ -17,9 +17,14 @@ export interface Props {
   slug: string;
   numericId: number;
   noindex?: boolean;
+  body?: string;
 }
 
-const { title, description, date, category, tags = [], thumbnail, slug, numericId, noindex = false } = Astro.props;
+const { title, description, date, category, tags = [], thumbnail, slug, numericId, noindex = false, body } = Astro.props;
+
+// 본문에 이미 썸네일 이미지가 들어 있는 글(티스토리 이관 324편)은
+// 상단 썸네일을 생략해 같은 이미지가 두 번 나오지 않게 한다.
+const showThumbnail = Boolean(thumbnail && (!body || !body.includes(thumbnail)));
 
 const formattedDate = new Date(date).toLocaleDateString('ko-KR', {
   year: 'numeric', month: 'long', day: 'numeric',
@@ -110,7 +115,7 @@ const jsonLd = JSON.stringify([
         </div>
       </header>
 
-      {thumbnail && (
+      {showThumbnail && (
         <div class="post-thumbnail">
           <img src={thumbnail} alt={title} width="740" loading="eager" />
         </div>
