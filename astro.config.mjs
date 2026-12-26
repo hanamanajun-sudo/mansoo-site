@@ -10,16 +10,30 @@ import { fileURLToPath } from 'node:url';
 // frontmatter를 직접 읽어 미리 수집해둔다.
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const postsDir = path.join(__dirname, 'src/content/posts');
+const postRaws = fs.existsSync(postsDir)
+  ? fs
+      .readdirSync(postsDir)
+      .filter((f) => f.endsWith('.md'))
+      .map((f) => fs.readFileSync(path.join(postsDir, f), 'utf-8'))
+  : [];
 const noindexSlugs = new Set(
-  fs.existsSync(postsDir)
-    ? fs
-        .readdirSync(postsDir)
-        .filter((f) => f.endsWith('.md'))
-        .map((f) => fs.readFileSync(path.join(postsDir, f), 'utf-8'))
-        .filter((raw) => /^noindex:\s*true\s*$/m.test(raw))
-        .map((raw) => raw.match(/^slug:\s*"?([^"\n]+)"?\s*$/m)?.[1])
-        .filter(Boolean)
-    : []
+  postRaws
+    .filter((raw) => /^noindex:\s*true\s*$/m.test(raw))
+    .map((raw) => raw.match(/^slug:\s*"?([^"\n]+)"?\s*$/m)?.[1])
+    .filter(Boolean)
+);
+
+// 사이트맵 lastmod: 글 frontmatter의 updated(있으면) 또는 date를 쓴다.
+const frontmatterOf = (raw) => raw.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+const lastmodBySlug = new Map(
+  postRaws
+    .map((raw) => frontmatterOf(raw))
+    .map((front) => [
+      front.match(/^slug:\s*"?([^"\n]+?)"?\s*$/m)?.[1],
+      front.match(/^updated:\s*"?([^"\n]+?)"?\s*$/m)?.[1]
+        ?? front.match(/^date:\s*"?([^"\n]+?)"?\s*$/m)?.[1],
+    ])
+    .filter(([slug, iso]) => slug && iso && !Number.isNaN(Date.parse(iso)))
 );
 
 export default defineConfig({
@@ -34,6 +48,12 @@ export default defineConfig({
         const m = page.match(/^https:\/\/mansoo\.infoepic\.com\/entry\/([^/]+)\/$/);
         if (m && noindexSlugs.has(decodeURIComponent(m[1]))) return false;
         return true;
+      },
+      serialize(item) {
+        const m = item.url.match(/^https:\/\/mansoo\.infoepic\.com\/entry\/([^/]+)\/$/);
+        const lastmod = m && lastmodBySlug.get(decodeURIComponent(m[1]));
+        if (lastmod) item.lastmod = new Date(lastmod).toISOString();
+        return item;
       },
     }),
   ],
